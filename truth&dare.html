@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hum Dono: Truth &amp; Dare</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9f3ff; --surface:#ffffff; --ink:#14284b; --soft:#5a6f94; --blue:#3b7cff; --blue-d:#2358d6;
+  --pink:#ff8fb1; --line:#cfe0fb; --on-blue:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0e1730; --surface:#18254a; --ink:#eaf1ff; --soft:#9db3de; --blue:#6a9bff; --blue-d:#8fb3ff;
+    --pink:#ff9bb9; --line:#2b3b6b; --on-blue:#0e1730;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1730; --surface:#18254a; --ink:#eaf1ff; --soft:#9db3de; --blue:#6a9bff; --blue-d:#8fb3ff;
+  --pink:#ff9bb9; --line:#2b3b6b; --on-blue:#0e1730;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;display:flex;justify-content:center}
+main{width:100%;max-width:460px;padding:22px 18px 40px}
+h1{font-size:30px;line-height:1.15;margin:6px 0 4px;font-weight:600}
+.sub{color:var(--soft);margin:0 0 20px;font-size:16px}
+.ring{font-size:34px}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:26px;padding:18px}
+label{display:block;font-size:15px;color:var(--soft);margin:0 0 6px}
+input{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:18px;padding:14px 18px;font-size:18px;font-weight:500;transition:transform .12s}
+button:active{transform:scale(.96)}
+.go{width:100%;background:var(--blue);color:var(--on-blue)}
+.hidden{display:none}
+.score{display:flex;gap:10px;margin-bottom:16px}
+.pl{flex:1;background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:10px 12px;text-align:center;font-size:15px;color:var(--soft)}
+.pl b{display:block;font-size:18px;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.hearts{font-size:17px;min-height:24px;color:var(--pink)}
+.turn{text-align:center;font-size:20px;margin:6px 0 14px;font-weight:500}
+.pick{display:flex;gap:12px}
+.pick button{flex:1;padding:22px 10px;font-size:22px;font-weight:600}
+.t{background:var(--blue);color:var(--on-blue)}
+.d{background:var(--pink);color:#3a1020}
+.card{margin-top:18px;border-radius:28px;padding:26px 20px;text-align:center;background:var(--surface);border:2px solid var(--line);animation:flip .45s ease}
+.card .kind{font-size:17px;font-weight:600;margin-bottom:10px}
+.card.truth .kind{color:var(--blue-d)} .card.dare .kind{color:var(--pink)}
+.card p{font-size:23px;line-height:1.4;margin:0 0 20px;font-weight:500}
+.row{display:flex;gap:10px}
+.row button{flex:1}
+.ok{background:var(--blue);color:var(--on-blue)}
+.skip{background:var(--bg);color:var(--soft);border:2px solid var(--line)}
+.note{text-align:center;color:var(--soft);font-size:14px;margin-top:22px}
+.reset{background:none;color:var(--soft);font-size:15px;text-decoration:underline;display:block;margin:14px auto 0;padding:6px}
+@keyframes flip{from{transform:rotateX(70deg) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion: reduce){.card{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="ring" aria-hidden="true">💍</div>
+  <h1>Hum Dono: Truth &amp; Dare</h1>
+  <p class="sub">Engagement special. Hasna hai, sharmana hai, aur ek dusre ko jaanna hai.</p>
+
+  <section id="setup" class="panel">
+    <label for="n1">Pehla naam</label>
+    <input id="n1" maxlength="14" placeholder="Shruti" autocomplete="off">
+    <label for="n2">Dusra naam</label>
+    <input id="n2" maxlength="14" placeholder="Unka naam" autocomplete="off">
+    <button class="go" id="start">Game shuru karo</button>
+  </section>
+
+  <section id="game" class="hidden">
+    <div class="score">
+      <div class="pl" id="p0"><b id="a0"></b><span class="hearts" id="h0"></span></div>
+      <div class="pl" id="p1"><b id="a1"></b><span class="hearts" id="h1"></span></div>
+    </div>
+    <div class="turn" id="turn"></div>
+    <div class="pick" id="pick">
+      <button class="t" data-k="truth">Truth</button>
+      <button class="d" data-k="dare">Dare</button>
+    </div>
+    <div id="cardbox"></div>
+    <button class="reset" id="reset">Naye naam se shuru karo</button>
+    <div class="note">Dare sirf wahi karo jisme dono comfortable ho. Mana karna bilkul theek hai, bas Skip dabao.</div>
+  </section>
+</main>
+
+<script>
+var TRUTHS=[
+"Humari pehli baat ya pehli mulaqat mein tumne mere baare mein kya socha tha?",
+"Mujhme sabse pyaari aadat kaunsi lagti hai?",
+"Aisi kaunsi cheez hai jo tum mujhe abhi tak bol nahi paye/paayi?",
+"Tumhara sabse bada sapna kya hai jo abhi tak kisi ko nahi bataya?",
+"Bachpan ki sabse pyaari yaad kaunsi hai?",
+"Agar hum kisi bhi jagah ghoomne ja sakte, toh kahan jaate?",
+"Aaj engagement mein tumhara sabse favourite pal kaunsa tha?",
+"Shaadi ke baad pehle saal mein hum dono kya kya karein, tumhari list mein kya hai?",
+"Tum mujhe kis cheez mein sabse zyada impress karna chahte/chahti ho?",
+"Tumhe kis baat ka sabse zyada darr lagta hai?",
+"Tumhara favourite khaana kaunsa hai, aur wo mujhe banana sikhaoge/sikhaogi?",
+"Ek aisi cheez batao jo tumhe turant hasa deti hai.",
+"Agar tum mere liye ek gift chun sakte/sakti, toh kya doge/dogi?",
+"Humari life ka ek sapna batao jo 5 saal mein poora dekhna chahte ho."
+];
+var DARES=[
+"Mujhe 3 achchi baatein bolo, par bina hanse.",
+"Mere liye ek chhoti si shayari ya line banao abhi.",
+"Apni sabse funny awaaz mein mujhe good morning bolo.",
+"Ek selfie lo jisme dono ka funny face ho.",
+"Mujhe 20 seconds ka dance dikhao, kuch bhi chalega.",
+"Apne favourite gaane ki ek line gaao.",
+"Mere naam se ek cute nickname socho aur bolo.",
+"10 seconds tak aankhon mein dekho aur hasi rok ke dikhao.",
+"Mere liye ek chhoti si thank you speech do, jaise award mil gaya ho.",
+"Ek dusre ki hatheli par dil ka chhota sa nishaan banao.",
+"Apni sabse pyaari yaad ek line mein bolo.",
+"Mujhe ek promise karo, chhota sa aur pyaara sa.",
+"Ek chhota sa photo lo jisme dono ke haath ring ke saath dikhein.",
+"Mujhe ek compliment do jo tumne abhi tak nahi diya."
+];
+var names=["",""],hearts=[0,0],turn=0,used={truth:[],dare:[]};
+function $(i){return document.getElementById(i)}
+function paint(){
+  for(var i=0;i<2;i++){
+    $("a"+i).textContent=names[i];
+    $("h"+i).textContent=hearts[i]?new Array(hearts[i]+1).join("♥"):"";
+    $("p"+i).className="pl"+(i===turn?" on":"");
+  }
+  $("turn").textContent=names[turn]+", tumhari baari!";
+}
+function draw(k){
+  var src=k==="truth"?TRUTHS:DARES;
+  if(used[k].length>=src.length)used[k]=[];
+  var n;do{n=Math.floor(Math.random()*src.length)}while(used[k].indexOf(n)>-1);
+  used[k].push(n);return src[n];
+}
+function showCard(k){
+  $("pick").classList.add("hidden");
+  var box=$("cardbox");
+  box.innerHTML='<div class="card '+k+'"><div class="kind">'+(k==="truth"?"Truth":"Dare")+'</div><p></p><div class="row"><button class="skip" id="skip">Skip</button><button class="ok" id="done">Ho gaya</button></div></div>';
+  box.querySelector("p").textContent=draw(k);
+  $("done").onclick=function(){hearts[turn]++;next()};
+  $("skip").onclick=function(){next()};
+}
+function next(){
+  turn=1-turn;$("cardbox").innerHTML="";$("pick").classList.remove("hidden");paint();
+}
+$("start").onclick=function(){
+  names[0]=$("n1").value.trim()||"Player 1";
+  names[1]=$("n2").value.trim()||"Player 2";
+  hearts=[0,0];turn=0;used={truth:[],dare:[]};
+  $("setup").classList.add("hidden");$("game").classList.remove("hidden");
+  $("cardbox").innerHTML="";$("pick").classList.remove("hidden");paint();
+};
+$("pick").onclick=function(e){var k=e.target.getAttribute("data-k");if(k)showCard(k)};
+$("reset").onclick=function(){
+  $("game").classList.add("hidden");$("setup").classList.remove("hidden");
+};
+</script>
+</body>
+</html>

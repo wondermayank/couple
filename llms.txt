@@ -1,0 +1,9 @@
+# Velvet Dare
+> Free Truth or Dare web game for adult couples (18+). No sign-up. Runs in the browser; data stays on the device.
+
+## Page
+- [Velvet Dare](https://couple.wondermayank.in/dare): Classic, Strip or Dare, Compliment battle, Two Truths and a Lie, Deep talk, Couple quiz. Themes, timers, secret wishlist, consent-first Wild tier.
+
+## Notes
+- Audience: couples aged 18 or older. All cards are optional; skip and pause are always available.
+- Maker: wondermayank (https://wondermayank.in)

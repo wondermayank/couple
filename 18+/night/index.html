@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tonight, just us</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0912;--card:#2b1222;--line:#4a2036;--ink:#fbece6;--mute:#c9a0ad;--rose:#ea7a92;--gold:#ecbb76;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,#3a1229 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:22px 18px 40px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;margin:0}
+h1{font-size:42px;line-height:1.05;text-align:center;margin-top:10px}
+.sub{text-align:center;color:var(--mute);margin:8px 0 22px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+small{color:var(--mute);display:block;margin-top:4px}
+button{font:inherit;font-weight:600;border:0;border-radius:16px;padding:15px 18px;cursor:pointer;color:#2a0d1a;background:linear-gradient(135deg,var(--gold),var(--rose));width:100%;margin-top:16px}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:10px}.row button{margin-top:12px}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+.top button{width:auto;margin:0;padding:8px 14px;font-size:14px}
+.heat{height:8px;border-radius:8px;background:var(--line);margin:12px 0 4px;overflow:hidden}
+.heat i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .6s}
+.lvl{color:var(--gold);font-size:14px;text-align:right}
+.turn{text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 22px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;line-height:1.25;font-weight:600}
+.card.pop{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+.card .d{display:block;font:15px/1.5 "DM Sans",sans-serif;color:var(--mute);margin-top:12px;font-weight:400}
+.tag{text-align:center;color:var(--mute);font-size:14px;margin-top:10px}
+.left{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.chip{border:1px solid var(--line);border-radius:20px;padding:3px 11px;font-size:13px;color:var(--mute)}
+.chip.gone{text-decoration:line-through;opacity:.45}
+.ov{position:fixed;inset:0;background:rgba(10,3,7,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;z-index:5}
+.ov h2{font-size:40px}.ov p{color:var(--mute);max-width:320px}
+.ov button{max-width:320px}
+@media (prefers-reduced-motion:reduce){.card.pop{animation:none}.heat i{transition:none}}
+.duo{display:flex;gap:6px;margin:6px 0 4px}.av{flex:1;text-align:center;font-size:14px;color:var(--mute)}.av svg{height:210px;width:auto;max-width:100%;transform-origin:50% 92%;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}#play .av svg{height:150px}
+@keyframes sway{0%,100%{transform:perspective(520px) rotateY(-16deg)}50%{transform:perspective(520px) rotateY(16deg)}}
+.wtabs{display:flex;gap:8px}.wtabs button{margin-top:6px;padding:11px}
+.wgrid{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.wi{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:9px 14px;width:auto;margin:0}
+.wi.on{background:linear-gradient(135deg,var(--gold),var(--rose));color:#2a0d1a;border-color:transparent}
+@media (prefers-reduced-motion:reduce){.av svg{animation:none}}
+:root{--bg:#e9ecf2;--card:#e9ecf2;--line:#d3d8e2;--ink:#363b48;--mute:#7c8393;--rose:#e53946;--gold:#ff7a7a;color-scheme:light;--raise:7px 7px 16px #c4c9d6,-7px -7px 16px #fff;--rs:4px 4px 9px #c4c9d6,-4px -4px 9px #fff;--in:inset 4px 4px 9px #c4c9d6,inset -4px -4px 9px #fff}
+body{background:var(--bg);color:var(--ink)}
+h1{color:var(--ink)}.sub,small,.top,.tag{color:var(--mute)}
+input{border:0;background:var(--bg);box-shadow:var(--in);color:var(--ink)}
+button{background:linear-gradient(145deg,#f2525e,#d42d3b);color:#fff;box-shadow:var(--rs);border:0}
+button.ghost{background:var(--bg);color:var(--rose);border:0;box-shadow:var(--rs)}
+button:active{box-shadow:var(--in)}
+.card{background:var(--bg);border:0;box-shadow:var(--raise);color:var(--ink)}
+.card .d{color:var(--mute)}
+.heat{background:var(--bg);box-shadow:var(--in)}.heat i{background:linear-gradient(90deg,#ff8a8a,#e53946)}
+.lvl{color:var(--rose);font-weight:600}
+.turn{color:var(--ink)}
+.ov{background:rgba(233,236,242,.97)}.ov h2{color:var(--ink)}
+.av{background:var(--bg);border-radius:28px;box-shadow:var(--raise);padding:14px 4px 10px;color:var(--ink);font-weight:600}
+.duo{gap:14px;margin:10px 0 16px}
+.av svg{filter:drop-shadow(0 8px 8px rgba(120,130,150,.45))}
+.seg{display:flex;gap:6px;padding:6px;border-radius:20px;box-shadow:var(--in);margin:6px 0 14px}
+.seg button{flex:1;margin:0;padding:11px;background:transparent;box-shadow:none;color:var(--mute)}
+.seg button.on{background:var(--bg);box-shadow:var(--rs);color:var(--rose)}
+.pre{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px}
+.pb{width:auto;margin:0;white-space:nowrap;padding:10px 16px;background:var(--bg);color:var(--ink);box-shadow:var(--rs)}
+h3{font:600 14px/1.3 'DM Sans',sans-serif;color:var(--mute);margin:16px 4px 4px}
+.wgrid{gap:12px;margin:10px 0 6px}
+.wi{display:inline-flex;align-items:center;min-height:44px;background:var(--bg);color:var(--ink);border:0;box-shadow:var(--rs);padding:10px 16px}
+.wi.on{background:var(--bg);box-shadow:var(--in);color:var(--rose);font-weight:700}
+.wi.on::after{content:'\2713';margin-left:8px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;box-shadow:inset 1px 1px 2px rgba(0,0,0,.3),0 0 0 2px #fff}
+#play .av svg{height:140px}
+.wh{position:relative;width:190px;height:190px;margin:0 auto}
+.wd{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ffd9dc 0 60deg,#fff 60deg 120deg,#ffc2c7 120deg 180deg,#fff 180deg 240deg,#ffd9dc 240deg 300deg,#fff 300deg 360deg);box-shadow:var(--raise)}
+.wd span{position:absolute;transform:translate(-50%,-50%);font:600 11px/1.15 'DM Sans',sans-serif;color:var(--ink);text-align:center;width:54px}
+.pt{position:absolute;top:-10px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:16px solid var(--rose);z-index:2}
+#ds button{margin-top:12px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 4px 2px}
+.ti{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--mute)}
+.ti svg{width:30px;height:30px;padding:5px;border-radius:11px;background:var(--bg);box-shadow:var(--rs)}
+.ti i{font-style:normal;max-width:60px;text-align:center;line-height:1.1}
+</style>
+</head>
+<body>
+<main>
+
+<section id="setup">
+  <h1>Tonight, just us</h1>
+  <p class="sub">A private dare game for two. One phone, passed back and forth. Either of you can pause or skip any time.</p>
+  <label for="n0">Your name</label><input id="n0" placeholder="Aashi" autocomplete="off">
+  <label for="n1">His name</label><input id="n1" placeholder="Your husband’s name" autocomplete="off">
+  <div id="dress"></div>
+  
+  
+  <button id="start">Start the night</button>
+</section>
+
+<section id="play" class="hide">
+  <div class="top"><span id="rnd">Round 1</span><button class="ghost" id="pause">Pause</button></div>
+  <div class="heat"><i id="bar"></i></div><div class="lvl" id="lvl">Sweet</div>
+  <div class="duo" id="duo"></div><div class="turn" id="turn"></div>
+  <div class="card" id="card">Tap below to draw your dare.</div>
+  <div class="tag" id="tag"></div>
+  <button id="draw">Draw dare</button>
+  <div class="row hide" id="acts"><button id="done">Done</button><button class="ghost" id="skip">Skip</button></div>
+  <div class="left" id="left"></div>
+  <button class="ghost" id="fin" style="margin-top:22px">Go to the finale</button>
+</section>
+
+<section id="finale" class="hide">
+  <h1>Nothing left to wear</h1>
+  <p class="sub">Look at each other. Tonight’s position is…</p>
+  <div class="card" id="pos">Tap to reveal</div>
+  <button id="posb">Reveal position</button>
+  <button class="ghost" id="again">Play again</button>
+</section>
+
+</main>
+
+<div class="ov hide" id="ov"><h2>Paused</h2><p>Take a breath, sip some water, talk. Nothing happens until you are both ready.</p><button id="resume">Resume</button></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const LV=['Sweet','Flirty','Hot'];
+
+const SPOT=[
+ ['hand','cheek','forehead','fingertips','inner wrist','nose','eyelids','jawline','palm'],
+ ['neck','collarbone','shoulder','ear','back of the neck','inner arm','behind the ear','upper arm','throat'],
+ ['stomach','lower back','shoulder blade','thigh','hip','chest','ribs','inner thigh','waist','lower stomach','spine']
+];
+const DARES=[
+ [
+  "{me} kisses {you}’s {s} for 15 seconds.",
+  "{me} whispers three things {me} loves about {you}.",
+  "{me} holds {you}’s face and gives the slowest kiss they can for 20 seconds.",
+  "{you} chooses a spot. {me} kisses it softly.",
+  "{me} feeds {you} something sweet, no hands for {you}.",
+  "{me} and {you} slow dance for one song without talking.",
+  "{me} gives {you} a long hug and a kiss on the {s}.",
+  "{you} tells {me} the first moment they knew they were in love, then gets a kiss.",
+  "{me} and {you} look into each other’s eyes for 30 seconds without laughing.",
+  "{me} draws a heart on {you}’s palm with a fingertip and kisses it.",
+  "{me} kisses {you} on the forehead, then the nose, then the lips."
+ ],
+ [
+  "{me} kisses {you}’s {s} slowly, then {you} picks where the next kiss goes.",
+  "{me} gently bites {you}’s hand, then kisses it better.",
+  "{me} traces a word on {you}’s back. {you} must guess it.",
+  "{me} sits on {you}’s lap and they share a one-minute kiss.",
+  "{you} closes their eyes. {me} kisses {s}, then another spot. {you} guesses both.",
+  "{me} runs fingertips along {you}’s arm while kissing {you}’s {s}.",
+  "{me} gently bites {you}’s {s} and soothes it with a kiss.",
+  "{you} sits behind {me} and kisses the back of {me}’s neck for 30 seconds.",
+  "{me} whispers something naughty in {you}’s ear, then kisses {you}’s {s}.",
+  "{me} and {you} kiss for one full minute without using hands.",
+  "{me} gives {you} a slow shoulder massage and ends with a kiss on the {s}.",
+  "{you} loosely ties {me}’s hands with a dupatta, then kisses {me}’s {s}."
+ ],
+ [
+  "{me} lies back on the bed. {you} kisses {me}’s {s}, then {s2}, taking their time.",
+  "{you} lies on the bed. {me} kisses {you}’s {s} and gently bites {you}’s shoulder.",
+  "{me} gives {you} a one-minute massage, ending with a kiss on the {s}.",
+  "Blindfold {you}. {me} kisses three places on {you}. {you} guesses each one.",
+  "{me} whispers in {you}’s ear what {me} wants to do tonight, and {you} answers with a kiss.",
+  "{you} lies on the bed. {me} kisses from the {s} down to the {s2} in one slow line.",
+  "Lie close together. {me} bites {you}’s ear softly, then whispers one thing {me} wants.",
+  "{me} uses only lips, no hands, to explore {you}’s {s} for one minute.",
+  "{me} blindfolds {you} with a dupatta and kisses five places. {you} counts them.",
+  "{me} traces something cool, like an ice cube, on {you}’s {s}, then warms it with a kiss.",
+  "{me} gives {you} a two-minute massage with oil or lotion, ending in a long kiss.",
+  "{me} sits on {you}’s lap facing them and kisses {you}’s neck while {you} keeps both hands behind their back.",
+  "{you} picks any kiss spot, and {me} gives the best kiss they have ever given."
+ ]
+];
+const REM_YOU=["{me} slowly removes {you}’s {i}.","{me} takes off {you}’s {i}, then kisses where it was.","{you} stands still while {me} removes {you}’s {i}, no rushing."];
+const REM_ME=["{me} slowly removes own {i} while {you} watches.","{me} takes off own {i}, then {you} decides where the next kiss lands.","{me} removes own {i} and gets a kiss from {you} in return."];
+
+const POS=[
+ ["Spooning","Lie on your sides, close and slow. {a} behind, {b} in front."],
+ ["Face to face","Missionary with eye contact. Keep your foreheads touching."],
+ ["Lotus","Sit facing each other, legs wrapped around, hugging tight."],
+ ["{a} on top","{a} takes the lead while {b} lies back and holds on."],
+ ["{b} on top","{b} takes the lead while {a} lies back and holds on."],
+ ["Edge of the bed","One of you at the edge, the other standing. Keep a pillow handy."],
+ ["From behind","Slow and close. Whisper to each other about what feels good."],
+ ["Chair slow dance","One sits on a sturdy chair, the other on their lap, face to face."],
+ ["Side by side","Face to face on your sides, legs tangled, almost no movement."],
+ ["Wall lean","Back against the wall, close hold. Go gently and check in."],
+ ["Pillow lift","Face to face, with a pillow under the hips for comfort and a closer angle."],
+ ["Legs on shoulders","{a} lies back with legs resting on {b}’s shoulders. Go slow and check in."],
+ ["Seated hug","{a} sits on {b}’s lap with arms wrapped around each other, moving in rhythm."],
+ ["Reverse ride","{a} on top facing away while {b} holds {a}’s hips."],
+ ["Standing hold","Face to face standing, with {b} supporting {a} against the wall."],
+ ["Scissors","Lie crossed with legs interlocked, relaxed and slow."],
+ ["Bed edge kneel","{a} kneels at the bed edge with a pillow under the knees, {b} behind."],
+ ["Sofa edge","{a} sits at the edge of the sofa while {b} kneels in front."],
+ ["Eye-lock spoon","Start spooning, then turn to face each other and share the same breath."],
+ ["Table edge","{a} sits on a sturdy table edge with {b} standing between. Hold tight."],
+ ["Lean back","{a} leans back on pillows with {b} between, fingers interlaced."],
+ ["Slow wave","Lie on your sides, {a} in front, matching each other’s rhythm."],
+ ["Surprise swap","Start with {a} on top, swap places halfway, and stay silent until the end."]
+];
+
+let S;
+function parse(v){return v.split(',').map(x=>x.trim()).filter(Boolean)}
+function fill(t,me,you,x){
+  return t.replace(/\{me\}/g,me).replace(/\{you\}/g,you).replace(/\{s2\}/g,x.s2||'').replace(/\{s\}/g,x.s||'').replace(/\{i\}/g,x.i||'').replace(/\{a\}/g,me).replace(/\{b\}/g,you);
+}
+function show(id){['setup','play','finale'].forEach(s=>$(s).classList.toggle('hide',s!==id))}
+
+$('start').onclick=()=>{
+  const n0=$('n0').value.trim()||'You',n1=$('n1').value.trim()||'Him';
+  const i0=parse($('c0').value),i1=parse($('c1').value);
+  S={p:[{n:n0,all:i0,left:i0.slice(),skips:3},{n:n1,all:i1,left:i1.slice(),skips:3}],turn:0,round:0,cur:null};
+  show('play');next();
+};
+
+function level(){return S.round<4?0:S.round<9?1:2}
+function chips(){
+  $('left').innerHTML='';
+  S.p.forEach(p=>p.all.forEach(it=>{
+    const c=document.createElement('span');
+    c.className='chip'+(p.left.includes(it)?'':' gone');
+    c.textContent=p.n+': '+it;$('left').appendChild(c);
+  }));
+}
+function next(){
+  const me=S.p[S.turn];
+  $('turn').textContent=me.n+'’s turn';
+  $('card').textContent='Tap below to draw your dare.';$('card').classList.remove('pop');
+  $('tag').textContent='Skips left: '+me.skips;
+  $('draw').classList.remove('hide');$('acts').classList.add('hide');
+  $('rnd').textContent='Round '+(S.round+1);
+  const l=level();$('lvl').textContent=LV[l];$('bar').style.width=(S.round>=12?100:Math.min(100,20+S.round*8))+'%';
+  chips();
+}
+function draw(){
+  S.round++;
+  const me=S.p[S.turn],you=S.p[1-S.turn];
+  const l=level();
+  const remain=S.p[0].left.length+S.p[1].left.length;
+  const wantRemove=remain>0&&S.round>=3&&(S.round>=9||Math.random()<.5);
+  let text,x={s:pick(SPOT[l]),i:''},rem=null;
+  x.s2=pick(SPOT[l].filter(s=>s!==x.s));
+  if(wantRemove){
+    const opts=[];
+    if(you.left.length)opts.push(1);
+    if(me.left.length)opts.push(0);
+    const who=pick(opts);
+    const item=outer(who?you:me,who?1-S.turn:S.turn);
+    x.i=item;rem={who:who?1-S.turn:S.turn,item};
+    text=fill(pick(who?REM_YOU:REM_ME),me.n,you.n,x);
+  }else{
+    text=fill(pick(DARES[l]),me.n,you.n,x);
+  }
+  S.cur={rem};
+  const c=$('card');c.textContent=text;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  $('draw').classList.add('hide');$('acts').classList.remove('hide');
+  $('lvl').textContent=LV[level()];
+}
+$('draw').onclick=draw;
+$('done').onclick=()=>{
+  if(S.cur&&S.cur.rem){const p=S.p[S.cur.rem.who];p.left=p.left.filter(i=>i!==S.cur.rem.item)}
+  if(S.p[0].left.length+S.p[1].left.length===0&&(S.p[0].all.length+S.p[1].all.length)>0){finale();return}
+  S.turn=1-S.turn;next();
+};
+$('skip').onclick=()=>{
+  const me=S.p[S.turn];
+  if(me.skips<=0){$('tag').textContent='No skips left. Draw a different dare below or pause.';return}
+  me.skips--;$('tag').textContent='Skips left: '+me.skips;
+  S.cur=null;$('card').textContent='Skipped. Draw another when ready.';
+  $('draw').classList.remove('hide');$('acts').classList.add('hide');
+};
+$('pause').onclick=()=>$('ov').classList.remove('hide');
+$('resume').onclick=()=>$('ov').classList.add('hide');
+$('fin').onclick=finale;
+function finale(){show('finale');$('pos').textContent='Tap to reveal';$('posb').textContent='Reveal position'}
+$('posb').onclick=()=>{
+  const p=pick(POS),a=S.p[0].n,b=S.p[1].n;
+  const c=$('pos');c.innerHTML='';
+  const t=document.createElement('span');t.textContent=fill(p[0],a,b,{});
+  const d=document.createElement('span');d.className='d';d.textContent=fill(p[1],a,b,{});
+  t.appendChild(d);c.appendChild(t);
+  c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+  $('posb').textContent='Draw another';
+};
+$('again').onclick=()=>{show('setup');setupUI()};
+
+const G=[
+ {order:{bangles:0,earrings:0,necklace:0,dupatta:1,top:3,kurti:3,skirt:4,jeans:4,bra:8,panty:9},draw:['panty','bra','jeans','skirt','kurti','top','dupatta','necklace','bangles','earrings'],ex:{jeans:['skirt'],skirt:['jeans'],kurti:['top'],top:['kurti']},def:['bra','panty']},
+ {order:{watch:0,chain:0,shirt:2,belt:3,pants:4,shorts:4,socks:5,baniyan:8,underwear:9},draw:['underwear','baniyan','pants','shorts','socks','belt','shirt','chain','watch'],ex:{pants:['shorts'],shorts:['pants']},def:['baniyan','underwear']}
+];
+const SH=[{
+ panty:'<path d="M40 142H80L68 164L60 158L52 164Z" fill="#f48fb1"/>',
+ bra:'<ellipse cx="51" cy="80" rx="8" ry="6" fill="#f06292"/><ellipse cx="69" cy="80" rx="8" ry="6" fill="#f06292"/><path d="M50 74L48 58M70 74L72 58" stroke="#f06292" stroke-width="1.5" fill="none"/>',
+ jeans:'<path d="M38 112H82L84 150L82 235H66L60 160L54 235H38L36 150Z" fill="#3d6fb6"/>',
+ skirt:'<path d="M38 112H82L94 190H26Z" fill="#c2415d"/>',
+ kurti:'<path d="M37 58Q60 50 83 58L81 110L90 192H30L39 110Z" fill="#2aa198"/><path d="M52 55Q60 66 68 55" stroke="#1d7a72" fill="none"/>',
+ top:'<path d="M37 58Q60 50 83 58L82 104H38Z" fill="#8e63d6"/>',
+ dupatta:'<path d="M42 56Q62 68 84 60L94 150L85 152L73 82Q58 80 46 70Z" fill="#f2b84b" opacity=".92"/>',
+ necklace:'<path d="M50 54Q60 70 70 54" stroke="#e9b44c" stroke-width="2" fill="none"/>',
+ bangles:'<rect x="27" y="117" width="9" height="3" rx="1.5" fill="#f2b84b"/><rect x="84" y="117" width="9" height="3" rx="1.5" fill="#f2b84b"/>',
+ earrings:'<circle cx="43" cy="42" r="2.6" fill="#f2b84b"/><circle cx="77" cy="42" r="2.6" fill="#f2b84b"/>'
+},{
+ underwear:'<path d="M42 138H78V158Q60 168 42 158Z" fill="#5c6bc0"/>',
+ baniyan:'<path d="M38 58Q60 54 82 58L80 112H40Z" fill="#f1f1f1"/><path d="M46 56Q60 70 74 56" stroke="#cfcfcf" fill="none"/>',
+ pants:'<path d="M40 128H80L82 240H62L60 170L58 240H38Z" fill="#26324f"/>',
+ shorts:'<path d="M40 128H80L84 192H62L60 168L58 192H36Z" fill="#b59a6b"/>',
+ socks:'<rect x="38" y="226" width="16" height="16" fill="#e8e8e8"/><rect x="66" y="226" width="16" height="16" fill="#e8e8e8"/>',
+ belt:'<rect x="40" y="126" width="40" height="6" fill="#6b4226"/>',
+ shirt:'<path d="M32 58Q60 50 88 58L98 120L89 123L84 98L82 150H38L36 98L31 123L22 120Z" fill="#e2762f"/><path d="M52 54L60 70L68 54" stroke="#b8561c" fill="none"/>',
+ chain:'<path d="M50 54Q60 68 70 54" stroke="#c9ced6" stroke-width="2" fill="none"/>',
+ watch:'<rect x="21" y="116" width="11" height="6" rx="2" fill="#333"/>'
+}];
+function ava(g,w){
+ const girl=g===0,sk=girl?'#eebf9d':'#d8a07c';
+ let s='<svg viewBox="0 0 120 260" aria-hidden="true"><ellipse cx="60" cy="249" rx="32" ry="6" fill="#000" opacity=".35"/>';
+ if(girl)s+='<path d="M42 28Q60 4 78 28L86 84L34 84Z" fill="#2a1620"/>';
+ s+='<path d="M38 150H57L55 240H40ZM63 150H82L80 240H65Z" fill="'+sk+'"/><ellipse cx="47" cy="242" rx="10" ry="4" fill="'+sk+'"/><ellipse cx="73" cy="242" rx="10" ry="4" fill="'+sk+'"/>';
+ s+='<path d="'+(girl?'M40 58Q60 52 80 58L76 98Q82 125 84 150H36Q38 125 44 98Z':'M34 58Q60 52 86 58L82 100L80 150H40L38 100Z')+'" fill="'+sk+'"/>';
+ s+='<path d="'+(girl?'M40 58L27 122L34 124L47 68ZM80 58L93 122L86 124L73 68Z':'M34 58L22 122L30 125L42 70ZM86 58L98 122L90 125L78 70Z')+'" fill="'+sk+'"/>';
+ s+='<path d="M60 56Q78 52 82 60L84 150H60Z" fill="#000" opacity=".1"/><rect x="54" y="44" width="12" height="14" fill="'+sk+'"/>';
+ G[g].draw.forEach(k=>{if(w.includes(k))s+=SH[g][k]});
+ s+='<circle cx="60" cy="32" r="16" fill="'+sk+'"/><circle cx="54" cy="32" r="1.7" fill="#2a1620"/><circle cx="66" cy="32" r="1.7" fill="#2a1620"/><path d="M55 39Q60 43 65 39" stroke="#8a3a4a" stroke-width="1.5" fill="none"/>';
+ s+='<path d="'+(girl?'M43 28Q60 8 77 28Q60 22 43 28Z':'M43 27Q60 6 77 27Q60 19 43 27Z')+'" fill="#2a1620"/></svg>';
+ return s;
+}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function duo(w,names){return [0,1].map(g=>'<div class="av">'+ava(g,w[g])+'<div>'+esc(names[g])+'</div></div>').join('')}
+function outer(p,idx){const o=G[idx].order;return p.left.slice().sort((a,b)=>o[a]-o[b])[0]}
+function chips(){$('duo').innerHTML=duo(S.p.map(p=>p.left),S.p.map(p=>p.n));$('left').innerHTML=''}
+const W=[G[0].def.slice(),G[1].def.slice()];let tab=0;
+function setupUI(){
+ const items=Object.keys(G[tab].order).sort((a,b)=>G[tab].order[b]-G[tab].order[a]);
+ $('dress').innerHTML='<div class="duo">'+duo(W,['Her','Him'])+'</div>'
+  +'<div class="wtabs"><button data-t="0" class="'+(tab?'ghost':'')+'">Her wardrobe</button><button data-t="1" class="'+(tab?'':'ghost')+'">His wardrobe</button></div>'
+  +'<div class="wgrid">'+items.map(i=>'<button class="wi'+(W[tab].includes(i)?' on':'')+'" data-i="'+i+'" aria-pressed="'+W[tab].includes(i)+'">'+i+'</button>').join('')+'</div>'
+  +'<small>Tap to wear or take off. Dares remove these one by one, outer layers first.</small>';
+}
+$('dress').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t!==undefined)tab=+b.dataset.t;
+ else if(b.dataset.i){
+  const i=b.dataset.i,w=W[tab];
+  if(w.includes(i))W[tab]=w.filter(x=>x!==i);
+  else{W[tab]=w.filter(x=>!(G[tab].ex[i]||[]).includes(x)).concat(i)}
+ }
+ setupUI();
+};
+$('start').onclick=()=>{
+ const n0=$('n0').value.trim()||'You',n1=$('n1').value.trim()||'Him';
+ S={p:[{n:n0,all:W[0].slice(),left:W[0].slice(),skips:3},{n:n1,all:W[1].slice(),left:W[1].slice(),skips:3}],turn:0,round:0,cur:null};
+ show('play');next();
+};
+let U=0;
+const P=(d,c)=>`<path d='${d}' fill='${c}'/><path d='${d}' fill='url(#§)'/>`;
+const L=(d,c,w)=>`<path d='${d}' stroke='${c}' stroke-width='${w||2}' fill='none' stroke-linecap='round'/>`;
+const C=(x,y,r,c)=>`<circle cx='${x}' cy='${y}' r='${r}' fill='${c}'/>`;
+const R=(x,y,w,h,c)=>`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='1.5' fill='${c}'/>`;
+G[0].order={bangles:0,earrings:0,necklace:0,choker:0,bindi:0,'maang tikka':0,sunglasses:0,anklets:0,watch:0,heels:1,sandals:1,jacket:2,dupatta:2.5,saree:3,dress:3,nightie:3,kurti:3,top:3,'t-shirt':3,'crop top':3,lehenga:3.5,blouse:3.6,jeans:4,skirt:4,shorts:4,leggings:4,salwar:4,churidar:4,camisole:7,bra:8,panty:9};
+G[1].order={watch:0,chain:0,bracelet:0,sunglasses:0,cap:0,shoes:1,socks:1.5,blazer:2,jacket:2,shirt:3,'t-shirt':3,kurta:3,belt:3.5,pants:4,jeans:4,shorts:4,trackpants:4,pyjama:4,baniyan:8,underwear:9,boxers:9};
+G[0].draw=['panty','bra','camisole','leggings','jeans','shorts','salwar','churidar','skirt','lehenga','blouse','top','t-shirt','crop top','kurti','nightie','dress','saree','jacket','dupatta','necklace','choker','bangles','watch','anklets','heels','sandals','earrings','bindi','maang tikka','sunglasses'];
+G[1].draw=['underwear','boxers','baniyan','pyjama','trackpants','shorts','pants','jeans','socks','belt','shirt','t-shirt','kurta','blazer','jacket','chain','bracelet','watch','shoes','sunglasses','cap'];
+const HEAD=new Set(['sunglasses','cap','earrings','bindi','maang tikka']);
+const SH2=[{
+ panty:P('M40 142H80L68 164L60 158L52 164Z','#ff8a95'),
+ bra:P('M42 76Q51 92 59 77L60 74L61 77Q69 92 78 76L74 70H46Z','#e53946'),
+ camisole:P('M44 62Q60 70 76 62L78 112H42Z','#fde7e9')+L('M46 58V66M74 58V66','#fde7e9',2),
+ jeans:P('M38 112H82L84 150L82 236H66L60 160L54 236H38L36 150Z','#3f6fb5'),
+ skirt:P('M38 112H82L94 192H26Z','#b3202e'),
+ shorts:P('M38 112H82L85 170H64L60 150L56 170H35Z','#7ea6dc'),
+ leggings:P('M39 112H81L80 238H62L60 160L58 238H40Z','#2c2f3a'),
+ salwar:P('M38 112H82L92 238H62L60 170L58 238H28Z','#e0a823'),
+ churidar:P('M38 112H82L83 222L75 238H62L60 170L58 238H45L37 222Z','#6a4c93'),
+ lehenga:P('M38 108H82L108 236H12Z','#d81b3c')+L('M38 112H82','#f2b84b',3)+L('M28 192Q60 202 92 192','#f2b84b',1.5),
+ blouse:P('M40 58Q60 52 80 58L78 92H42Z','#f2b84b'),
+ top:P('M37 58Q60 50 83 58L82 104H38Z','#8e63d6'),
+ 't-shirt':P('M37 58Q60 50 83 58L92 86L83 92L81 112H39L37 92L28 86Z','#4a90d9'),
+ 'crop top':P('M38 58Q60 50 82 58L80 88H40Z','#ffd166'),
+ kurti:P('M37 58Q60 50 83 58L81 110L90 196H30L39 110Z','#2aa198')+L('M52 55Q60 68 68 55','#1b7a72',1.5),
+ nightie:P('M38 58Q60 50 82 58L80 120L90 206H30L40 120Z','#f8bbd0'),
+ dress:P('M38 58Q60 50 82 58L78 102L98 182H22L42 102Z','#e53946'),
+ saree:P('M38 58Q60 50 84 60L98 150L102 240H32L36 110Z','#b3202e')+P('M44 56Q64 66 86 58L92 126L82 130L72 78Q58 76 48 66Z','#f2b84b')+L('M36 160H100','#f2b84b',2),
+ jacket:P('M33 58Q60 50 87 58L97 126L87 130L84 104L83 150H37L36 104L33 130L23 126Z','#5b7fa6')+L('M60 58V150','#3c5a7a',1.5),
+ dupatta:P('M42 56Q62 68 84 60L94 150L85 152L73 82Q58 80 46 70Z','#f2b84b'),
+ necklace:L('M50 54Q60 72 70 54','#f2b84b',2)+C(60,67,2,'#e53946'),
+ choker:L('M49 53Q60 60 71 53','#b3202e',2.5),
+ bangles:R(27,117,9,3,'#f2b84b')+R(84,117,9,3,'#f2b84b')+R(27,121,9,2,'#e53946')+R(84,121,9,2,'#e53946'),
+ earrings:C(43,42,2.6,'#f2b84b')+C(77,42,2.6,'#f2b84b'),
+ bindi:C(60,22,1.6,'#e53946'),
+ 'maang tikka':L('M60 13V22','#f2b84b',1.2)+C(60,24,2.2,'#e53946'),
+ sunglasses:R(46,28,12,7,'#1e2230')+R(62,28,12,7,'#1e2230')+L('M58 31H62','#1e2230',1.5),
+ anklets:R(40,228,14,3,'#c9ced6')+R(66,228,14,3,'#c9ced6'),
+ watch:R(24,116,10,6,'#c9ced6'),
+ heels:P('M36 238H57L58 247H31Z','#b3202e')+P('M63 238H84L89 247H62Z','#b3202e'),
+ sandals:P('M38 240H56L57 247H34Z','#8a5a3c')+P('M64 240H82L86 247H63Z','#8a5a3c')
+},{
+ underwear:P('M42 138H78V158Q60 168 42 158Z','#5c6bc0'),
+ boxers:P('M42 138H78L80 178H62L60 160L58 178H40Z','#e53946'),
+ baniyan:P('M38 58Q60 54 82 58L80 112H40Z','#f2f2f2')+L('M46 56Q60 72 74 56','#d0d0d0',1.2),
+ pants:P('M40 128H80L82 240H62L60 170L58 240H38Z','#26324f'),
+ jeans:P('M40 128H80L83 240H62L60 170L58 240H37Z','#3f6fb5'),
+ shorts:P('M40 128H80L85 192H62L60 168L58 192H35Z','#b59a6b'),
+ trackpants:P('M40 128H80L82 240H62L60 170L58 240H38Z','#4b5563')+L('M41 130L39 238','#e53946',1.5),
+ pyjama:P('M40 128H80L88 240H62L60 170L58 240H32Z','#c8d3ea'),
+ socks:R(38,224,16,16,'#e8e8e8')+R(66,224,16,16,'#e8e8e8'),
+ belt:R(40,126,40,6,'#6b4226')+R(57,126,6,6,'#f2b84b'),
+ shirt:P('M32 58Q60 50 88 58L98 120L89 123L84 98L82 150H38L36 98L31 123L22 120Z','#e2762f')+L('M52 54L60 72L68 54','#b8561c',1.5),
+ 't-shirt':P('M34 58Q60 50 86 58L96 86L86 92L82 128H38L34 92L24 86Z','#e53946'),
+ kurta:P('M34 58Q60 50 86 58L98 124L89 127L85 100L88 170H32L35 100L31 127L22 124Z','#f3e3c7')+L('M60 56V90','#d9c39a',1.5),
+ blazer:P('M31 58Q60 48 89 58L100 128L89 131L85 104L83 156H37L35 104L31 131L20 128Z','#2f3b52')+L('M60 56V156M52 56L60 90L68 56','#1e2738',1.5),
+ jacket:P('M31 58Q60 48 89 58L100 128L88 130L85 104L84 150H36L35 104L32 130L20 128Z','#55606f')+L('M60 56V150','#3a4350',1.5),
+ chain:L('M50 54Q60 68 70 54','#c9ced6',2),
+ bracelet:R(21,117,10,3,'#c9ced6'),
+ sunglasses:R(46,28,12,7,'#1e2230')+R(62,28,12,7,'#1e2230')+L('M58 31H62','#1e2230',1.5),
+ cap:P('M43 28Q60 2 77 28Z','#e53946')+P('M44 28H90L86 32H46Z','#b3202e'),
+ watch:R(21,116,11,6,'#333'),
+ shoes:P('M35 238H56L59 248H31Z','#3a3f4b')+P('M64 238H85L89 248H61Z','#3a3f4b')
+}];
+function ava(g,w){
+ const n=++U,girl=!g,K=`url(#sk${n})`,hair=girl?'#3a1d24':'#25181a';
+ let s=`<svg viewBox='0 0 120 260' aria-hidden='true'><defs><linearGradient id='sh${n}' x1='0' x2='1'><stop offset='0' stop-color='#fff' stop-opacity='.22'/><stop offset='.5' stop-color='#fff' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.22'/></linearGradient><linearGradient id='sk${n}' x1='0' x2='1'><stop offset='0' stop-color='${girl?'#f7d3b5':'#e7b48f'}'/><stop offset='.6' stop-color='${girl?'#eebf9d':'#d8a07c'}'/><stop offset='1' stop-color='${girl?'#d79f7c':'#b97f5b'}'/></linearGradient></defs><ellipse cx='60' cy='250' rx='34' ry='6' fill='#000' opacity='.22'/>`;
+ if(girl)s+=`<path d='M40 30Q36 -2 60 3Q84 -2 80 30L92 100Q60 108 28 100Z' fill='${hair}'/>`;
+ s+=`<path d='M38 150H57L55 240H40ZM63 150H82L80 240H65Z' fill='${K}'/><ellipse cx='47' cy='243' rx='10' ry='4' fill='${K}'/><ellipse cx='73' cy='243' rx='10' ry='4' fill='${K}'/>`;
+ s+=`<path d='${girl?'M40 58Q60 52 80 58L76 98Q82 125 84 150H36Q38 125 44 98Z':'M34 58Q60 52 86 58L82 100L80 150H40L38 100Z'}' fill='${K}'/>`;
+ s+=`<path d='${girl?'M40 58L27 122L34 124L47 68ZM80 58L93 122L86 124L73 68Z':'M34 58L22 122L30 125L42 70ZM86 58L98 122L90 125L78 70Z'}' fill='${K}'/><ellipse cx='30' cy='125' rx='4' ry='5' fill='${K}'/><ellipse cx='90' cy='125' rx='4' ry='5' fill='${K}'/><rect x='54' y='44' width='12' height='14' fill='${K}'/>`;
+ G[g].draw.forEach(k=>{if(w.includes(k)&&!HEAD.has(k)&&SH2[g][k])s+=SH2[g][k]});
+ s+=`<circle cx='45' cy='33' r='3' fill='${K}'/><circle cx='75' cy='33' r='3' fill='${K}'/><ellipse cx='60' cy='31' rx='15' ry='17' fill='${K}'/>`;
+ s+=`<ellipse cx='54' cy='31' rx='2.6' ry='2.2' fill='#fff'/><ellipse cx='66' cy='31' rx='2.6' ry='2.2' fill='#fff'/>${C(54,31,1.5,'#2a1620')}${C(66,31,1.5,'#2a1620')}${L('M50 26Q54 24 58 26M62 26Q66 24 70 26','#2a1620',1)}<ellipse cx='50' cy='38' rx='3' ry='2' fill='#e53946' opacity='.2'/><ellipse cx='70' cy='38' rx='3' ry='2' fill='#e53946' opacity='.2'/>`;
+ s+=girl?`<path d='M55 40Q60 44 65 40Q60 42 55 40Z' fill='#d6455a' stroke='#d6455a' stroke-width='1'/>`:L('M55 40Q60 43 65 40','#8a3a4a',1.5);
+ s+=`<path d='${girl?'M43 28Q50 9 60 11Q72 9 77 28Q64 18 43 28Z':'M42 28Q44 6 60 5Q78 6 78 28Q70 16 60 16Q50 16 42 28Z'}' fill='${hair}'/>`;
+ G[g].draw.forEach(k=>{if(w.includes(k)&&HEAD.has(k)&&SH2[g][k])s+=SH2[g][k]});
+ return (s+'</svg>').split('§').join('sh'+n);
+}
+const CAT=[[['Innerwear',['bra','panty','camisole']],['Western',['top','t-shirt','crop top','dress','jacket','jeans','skirt','shorts','leggings']],['Ethnic',['kurti','salwar','churidar','saree','blouse','lehenga','dupatta']],['Night',['nightie']],['Jewellery and extras',['earrings','necklace','choker','bangles','anklets','bindi','maang tikka','sunglasses','watch']],['Footwear',['heels','sandals']]],[['Innerwear',['baniyan','underwear','boxers']],['Tops',['shirt','t-shirt','kurta','blazer','jacket']],['Bottoms',['pants','jeans','shorts','trackpants','pyjama']],['Extras',['watch','chain','bracelet','sunglasses','cap','belt']],['Footwear',['socks','shoes']]]];
+const PRE=[{'Basics':['bra','panty'],'Lehenga look':['bra','panty','blouse','lehenga','dupatta','earrings','necklace','bangles','bindi','maang tikka'],'Saree look':['bra','panty','saree','earrings','bangles','bindi','sandals'],'Western':['bra','panty','top','jeans','jacket','sunglasses','heels'],'Night wear':['camisole','panty','nightie']},{'Basics':['baniyan','underwear'],'Casual':['baniyan','underwear','t-shirt','jeans','watch','socks','shoes'],'Formal':['baniyan','underwear','shirt','pants','belt','blazer','watch','socks','shoes'],'Kurta':['baniyan','underwear','kurta','pyjama','chain'],'Night wear':['baniyan','boxers','trackpants']}];
+const GR=[[['jeans','skirt','shorts','leggings','salwar','churidar','lehenga','dress','saree','nightie'],['kurti','top','t-shirt','crop top','blouse','dress','saree','nightie'],['heels','sandals']],[['shirt','t-shirt','kurta'],['blazer','jacket'],['pants','jeans','shorts','trackpants','pyjama'],['underwear','boxers'],['shoes']]];
+const dot=(g,k)=>{const m=(SH2[g][k]||'').match(/(?:fill|stroke)='(#[0-9a-f]{3,6})'/);return m?m[1]:'#999'};
+function wear(g,i){const w=W[g];if(w.includes(i)){W[g]=w.filter(x=>x!==i);return}const bad=new Set();GR[g].forEach(grp=>{if(grp.includes(i))grp.forEach(x=>bad.add(x))});W[g]=w.filter(x=>!bad.has(x)).concat(i)}
+function setupUI(){
+ const g=tab,w=W[g];
+ $('dress').innerHTML=`<div class='duo'>${duo(W,['Her','Him'])}</div><div class='seg'><button data-t='0' class='${g?'':'on'}'>Her wardrobe</button><button data-t='1' class='${g?'on':''}'>His wardrobe</button></div><div class='pre'>${Object.keys(PRE[g]).map(k=>`<button class='pb' data-p='${k}'>${k}</button>`).join('')}</div>`
+ +CAT[g].map(c=>`<h3>${c[0]}</h3><div class='wgrid'>${c[1].map(i=>`<button class='wi${w.includes(i)?' on':''}' data-i='${i}' aria-pressed='${w.includes(i)}'><span class='dot' style='background:${dot(g,i)}'></span>${i}</button>`).join('')}</div>`).join('')
+ +`<small>Tap to wear or take off. Dares remove these one by one, outer layers first.</small>`;
+}
+$('dress').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t!==undefined)tab=+d.t;else if(d.p)W[tab]=PRE[tab][d.p].slice();else if(d.i)wear(tab,d.i);
+ const y=window.scrollY;setupUI();window.scrollTo(0,y)};
+const TOY=['blindfold','hand cuffs','leg cuffs','mouth gag','vibrator','insertable toy'];let T=[];
+const PR={blindfold:`<rect x='44' y='27' width='32' height='8' rx='3' fill='#23232b'/><path d='M44 31H40M76 31H80' stroke='#23232b' stroke-width='2'/>`,hand:`<rect x='24' y='117' width='11' height='6' rx='2' fill='#8e97a8'/><rect x='85' y='117' width='11' height='6' rx='2' fill='#8e97a8'/><path d='M35 120H85' stroke='#e53946' stroke-width='1.5' stroke-dasharray='3 2'/>`,leg:`<rect x='39' y='226' width='17' height='6' rx='2' fill='#8e97a8'/><rect x='64' y='226' width='17' height='6' rx='2' fill='#8e97a8'/><path d='M56 229H64' stroke='#e53946' stroke-width='1.5'/>`,gag:`<rect x='50' y='37' width='20' height='6' rx='3' fill='#e53946'/><path d='M45 40H50M70 40H76' stroke='#e53946' stroke-width='1.5'/>`};
+const ava0=ava;
+ava=function(g,w,pr){let s=ava0(g,w);if(pr&&pr.length)s=s.replace('</svg>',pr.map(p=>PR[p]).join('')+'</svg>');return s};
+duo=function(w,names,pr){return [0,1].map(g=>`<div class='av'>${ava(g,w[g],pr&&pr[g])}<div>${esc(names[g])}</div></div>`).join('')};
+chips=function(){S.props=S.props||[[],[]];$('duo').innerHTML=duo(S.p.map(p=>p.left),S.p.map(p=>p.n),S.props);$('left').innerHTML=''};
+const next0=next;next=function(){S.props=[[],[]];clearTimer();next0()};
+const TD={
+ blindfold:[['{you} is blindfolded. {me} kisses three places on {you}. {you} guesses each one.',45,'you','blindfold'],['{you} is blindfolded. {me} places something in {you}’s hand. {you} guesses what it is.',30,'you','blindfold'],['{me} blindfolds {you} and whispers what {me} will do next. Then {me} does it.',60,'you','blindfold']],
+ 'hand cuffs':[['{you}’s wrists are cuffed. {me} kisses {you}’s {s} for one minute.',60,'you','hand'],['{me}’s wrists are cuffed. {you} picks the spot to be kissed.',60,'me','hand'],['{you}’s wrists are cuffed. {me} spends a minute kissing and teasing. {you} may only say stop or more.',60,'you','hand']],
+ 'leg cuffs':[['{you}’s ankles are cuffed. {me} kisses slowly from the knee to the thigh.',60,'you','leg'],['{me}’s ankles are cuffed. {you} sits close and gives a one-minute kissing massage.',60,'me','leg']],
+ 'mouth gag':[['{you} wears the gag. {me} asks yes or no questions and {you} answers with nods or taps.',60,'you','gag'],['{me} wears the gag. {you} kisses {me}’s {s} and {me} signals harder or softer with a hand squeeze.',60,'me','gag']],
+ vibrator:[['{me} holds the vibrator on low against {you}’s {s} for 30 seconds.',30,'',''],['Medium speed on {you}’s {s} for 30 seconds. {you} says when to change.',30,'',''],['{you} chooses low, medium or high. {me} holds it on {you}’s {s} for one minute.',60,'','']]
+};
+const CS=['Control swap: play rock paper scissors. The winner picks the next toy dare for the other.',0,'',''];
+let tmI=null;
+function clearTimer(){clearInterval(tmI);const t=$('tm');if(t)t.innerHTML=''}
+function showTimer(sec){const t=$('tm');t.innerHTML=`<button class='ghost' id='tmb'>Start ${sec}s timer</button>`;$('tmb').onclick=()=>{let r=sec;$('tmb').textContent=r+'s';tmI=setInterval(()=>{r--;if(r<=0){clearInterval(tmI);$('tmb').textContent='Time’s up. Check hands and ankles.';if(navigator.vibrate)navigator.vibrate(400)}else $('tmb').textContent=r+'s'},1000)}}
+$('draw').insertAdjacentHTML('beforebegin',"<div id='tm'></div>");
+const ovH=$('ov').querySelector('h2'),ovP=$('ov').querySelector('p');
+$('ov').insertAdjacentHTML('beforeend',"<button class='ghost' id='ovA'>Stop and aftercare</button>");
+function ovShow(h,p,b,a){ovH.textContent=h;ovP.textContent=p;$('resume').textContent=b;$('ovA').textContent=a;$('ov').classList.remove('hide')}
+const stopB=document.createElement('button');stopB.id='stop';stopB.className='ghost';stopB.textContent='Stop';
+const wrap=document.createElement('span');wrap.style.cssText='display:flex;gap:8px';$('pause').before(wrap);wrap.append(stopB,$('pause'));
+$('pause').onclick=()=>ovShow('Paused','Take a breath, sip some water, talk. Nothing happens until you are both ready.','Resume','Stop and aftercare');
+stopB.onclick=()=>{S.props=[[],[]];clearTimer();chips();ovShow('Everything stopped','Take off any cuffs, gag and blindfold now. Breathe, drink water and check on each other before deciding what to do next.','Resume game','Go to aftercare')};
+$('ovA').onclick=()=>{S.props=[[],[]];clearTimer();$('ov').classList.add('hide');finale();$('aftb').click()};
+const baseDraw=draw;
+function draw2(){
+ baseDraw();clearTimer();
+ const me=S.p[S.turn],you=S.p[1-S.turn];
+ if(!S.cur.rem&&T.length&&S.round>=3&&Math.random()<.5){
+  const pool=[];T.forEach(k=>{if(TD[k])TD[k].forEach(d=>pool.push(d))});
+  if(pool.length){pool.push(CS);
+   const d=pick(pool);
+   const c=$('card');c.textContent=fill(d[0],me.n,you.n,{s:pick(SPOT[2])});c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+   S.props=[[],[]];
+   if(d[2])S.props[d[2]==='me'?S.turn:1-S.turn].push(d[3]);
+   chips();
+   if(d[1])showTimer(d[1]);
+   $('tag').textContent=d[3]&&d[3]!=='blindfold'?'Safe signal: drop the object or tap three times to stop. Keep the cuff key within reach.':'Skips left: '+me.skips;
+  }
+ }
+ if(S.round%4===0)ovShow('Quick check-in','Are you both comfortable and enjoying this? Say it out loud.','We are both good','Not okay, stop');
+}
+$('draw').onclick=draw2;
+const sk0=$('skip').onclick;
+$('skip').onclick=()=>{sk0();S.props=[[],[]];clearTimer();chips()};
+const FT=[['{a} holds the vibrator on low where {b} likes it, then {b} picks the speed for two minutes.','vibrator'],['{b} controls the vibrator on {a} for two minutes. {a} says faster, slower or stop.','vibrator'],['Use plenty of water-based lube. {a} guides the toy slowly while {b} sets the pace. Stop any time.','insertable toy'],['{b} holds the toy and {a} chooses speed and angle with hand signals. Go slowly and check in.','insertable toy'],['Use the drawn position and add the toy together. Take your time and keep checking in.','both']];
+const HASX=()=>T.includes('vibrator')||T.includes('insertable toy');
+$('again').insertAdjacentHTML('beforebegin',"<button class='ghost' id='toyb'>Draw toy card</button><button class='ghost' id='aftb'>Aftercare</button>");
+$('toyb').onclick=()=>{const pool=FT.filter(f=>f[1]==='both'||T.includes(f[1]));const sw=Math.random()<.5,a=S.p[sw?1:0].n,b=S.p[sw?0:1].n;const c=$('pos');c.textContent=fill(pick(pool)[0],a,b,{});c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
+$('aftb').onclick=()=>{const c=$('pos');c.textContent='Take off any cuffs, gag and blindfold. Drink water and clean the toys. Cuddle for five minutes and tell each other one thing you loved tonight.';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')};
+finale=function(){show('finale');$('pos').textContent='Tap to reveal';$('posb').textContent='Reveal position';$('toyb').classList.toggle('hide',!HASX())};
+$('fin').onclick=finale;
+const setup0=setupUI;
+setupUI=function(){
+ const g=tab;
+ const seg=`<div class='seg'>${['Her','Him','Toys'].map((n,i)=>`<button data-t='${i}' class='${g===i?'on':''}'>${n}</button>`).join('')}</div>`;
+ if(g===2){$('dress').innerHTML=`<div class='duo'>${duo(W,['Her','Him'])}</div>`+seg+`<h3>Tap the toys you have</h3><div class='wgrid'>${TOY.map(i=>`<button class='wi${T.includes(i)?' on':''}' data-i='${i}' aria-pressed='${T.includes(i)}'>${i}</button>`).join('')}</div><small>Only dares for the toys you pick will appear. The vibrator and insertable toy come in only at the finale, after everything is off. Agree on a safe word first, use body-safe toys with water-based lube, clean them after, keep the cuff key within reach and never leave anyone cuffed or gagged alone.</small>`;return}
+ setup0();$('dress').querySelector('.seg').outerHTML=seg;
+};
+$('dress').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t!==undefined)tab=+d.t;else if(d.p)W[tab]=PRE[tab][d.p].slice();else if(d.i){if(tab===2)T=T.includes(d.i)?T.filter(x=>x!==d.i):T.concat(d.i);else wear(tab,d.i)}
+ const y=window.scrollY;setupUI();window.scrollTo(0,y)};
+TD.vibrator=[];
+SH2[0].saree=P('M38 108H82L98 150L102 240H32L36 110Z','#b3202e')+L('M36 160H100','#f2b84b',2);
+SH2[0]['saree pallu']=P('M44 56Q64 66 86 58L92 126L82 130L72 78Q58 76 48 66Z','#f2b84b');
+SH2[0].petticoat=P('M40 108H80L90 238H30Z','#f7c6cf');
+G[0].order['saree pallu']=2.4;G[0].order.petticoat=3.3;
+G[0].draw=['panty','bra','camisole','leggings','jeans','shorts','salwar','churidar','skirt','petticoat','lehenga','blouse','top','t-shirt','crop top','kurti','nightie','dress','saree','saree pallu','jacket','dupatta','necklace','choker','bangles','watch','anklets','heels','sandals','earrings','bindi','maang tikka','sunglasses'];
+CAT[0][2][1].push('petticoat');GR[0][0].push('petticoat','saree pallu');GR[0][1].push('saree pallu');
+PRE[0]['Saree look']=['bra','panty','petticoat','blouse','saree','saree pallu','earrings','bangles','bindi','sandals'];
+const wear0=wear;
+wear=function(g,i){wear0(g,i);if(g===0&&i==='saree'){if(W[0].includes('saree'))W[0]=W[0].filter(x=>!['blouse','petticoat','saree pallu'].includes(x)).concat('petticoat','blouse','saree pallu');else W[0]=W[0].filter(x=>x!=='saree pallu')}};
+const STG={
+ 'saree pallu':['{me} slowly unfolds the pallu from {you}’s shoulder.','{me} slowly unfolds own pallu from the shoulder while {you} watches.'],
+ saree:['{me} unwraps {you}’s saree, turn by turn.','{me} unwraps own saree, turn by turn, while {you} watches.'],
+ petticoat:['{me} unties {you}’s petticoat and lets it slip down.','{me} unties own petticoat and lets it fall while {you} watches.'],
+ blouse:['{me} opens {you}’s blouse hooks one by one.','{me} opens own blouse hooks one by one while {you} watches.'],
+ dupatta:['{me} lifts the dupatta off {you}’s shoulders, slowly.','{me} slides own dupatta off slowly while {you} watches.'],
+ lehenga:['{me} unties {you}’s lehenga and lets it fall.','{me} unties own lehenga and lets it fall while {you} watches.'],
+ kurti:['{me} lifts {you}’s kurti up and over, slowly.','{me} lifts own kurti up and over while {you} watches.'],
+ kurta:['{me} lifts {you}’s kurta up and over, slowly.','{me} lifts own kurta up and over while {you} watches.'],
+ jeans:['{me} opens {you}’s jeans button and slides them down.','{me} opens own jeans and slides them down while {you} watches.'],
+ skirt:['{me} unzips {you}’s skirt and lets it drop.','{me} unzips own skirt and lets it drop while {you} watches.'],
+ dress:['{me} unzips {you}’s dress slowly from the back.','{me} unzips own dress slowly while {you} watches.'],
+ nightie:['{me} lifts {you}’s nightie up and off.','{me} lifts own nightie up and off while {you} watches.'],
+ bra:['{me} unhooks {you}’s bra.','{me} unhooks own bra while {you} watches.'],
+ panty:['{me} slides {you}’s panty down, slowly.','{me} slides own panty down while {you} watches.'],
+ shirt:['{me} unbuttons {you}’s shirt one button at a time.','{me} unbuttons own shirt one button at a time while {you} watches.'],
+ baniyan:['{me} lifts {you}’s baniyan up over the head.','{me} pulls own baniyan over the head while {you} watches.'],
+ underwear:['{me} slides {you}’s underwear down, slowly.','{me} slides own underwear down while {you} watches.'],
+ boxers:['{me} slides {you}’s boxers down, slowly.','{me} slides own boxers down while {you} watches.'],
+ belt:['{me} unbuckles {you}’s belt slowly.','{me} unbuckles own belt slowly while {you} watches.'],
+ pants:['{me} unzips {you}’s pants and slides them down.','{me} unzips own pants and slides them down while {you} watches.']
+};
+const MG={bangles:['hand cuffs','hand'],watch:['hand cuffs','hand'],bracelet:['hand cuffs','hand'],anklets:['leg cuffs','leg'],socks:['leg cuffs','leg'],heels:['leg cuffs','leg'],sandals:['leg cuffs','leg'],shoes:['leg cuffs','leg'],sunglasses:['blindfold','blindfold'],cap:['blindfold','blindfold']};
+function stageText(item,idx){const me=S.p[S.turn].n,you=S.p[1-S.turn].n,self=idx===S.turn,t=STG[item];return t?fill(t[self?1:0],me,you,{}):self?`${me} takes off own ${item} while ${you} watches.`:`${me} removes ${you}’s ${item}.`}
+const FACE=['\u2680','\u2681','\u2682','\u2683','\u2684','\u2685'];
+function present(text,o){o=o||{};S.cur={rem:o.rem||null};S.props=[[],[]];(o.props||[]).forEach(p=>S.props[p[0]].push(p[1]));clearTimer();chips();
+ const c=$('card');c.innerHTML='';c.style.flexDirection='column';
+ if(o.dice){const d=document.createElement('div');d.style.cssText='font-size:46px;letter-spacing:6px';d.textContent=o.dice;c.appendChild(d)}
+ const t=document.createElement('div');t.textContent=text;c.appendChild(t);
+ c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
+ $('draw').classList.add('hide');$('ds').classList.add('hide');$('acts').classList.remove('hide');
+ $('tag').textContent=o.safe?'Safe signal: drop the object or tap three times to stop. Keep the cuff key within reach.':'Skips left: '+S.p[S.turn].skips;
+ if(o.sec)showTimer(o.sec);
+ $('lvl').textContent=LV[level()];
+}
+function chk(){if(S.round%4===0)ovShow('Quick check-in','Are you both comfortable and enjoying this? Say it out loud.','We are both good','Not okay, stop')}
+function draw3(){
+ baseDraw();
+ const me=S.p[S.turn],you=S.p[1-S.turn];
+ if(S.cur.rem){
+  const r=S.cur.rem,own=r.who===S.turn;let txt=stageText(r.item,r.who),props=[],safe=false;
+  const m=MG[r.item];
+  if(m&&T.includes(m[0])&&owns(m[0],r.who)&&Math.random()<.7){txt=own?`${me.n} takes off own ${r.item}, then ${you.n} puts the ${m[0]} on ${me.n}.`:`${me.n} removes ${you.n}’s ${r.item} and puts the ${m[0]} on ${you.n}.`;props=[[r.who,m[1]]];safe=m[1]!=='blindfold'}
+  present(txt,{rem:r,props,safe});
+ }else if(T.length&&S.round>=3&&Math.random()<.5){
+  const pool=[];T.forEach(k=>{if(TD[k])TD[k].forEach(d=>pool.push(d))});
+  if(pool.length){pool.push(CS);const d=pick(toyPool());present(fill(d[0],me.n,you.n,{s:pick(SPOT[2])}),{props:d[2]?[[d[2]==='me'?S.turn:1-S.turn,d[3]]]:[],sec:d[1],safe:!!d[3]&&d[3]!=='blindfold'})}
+ }else $('ds').classList.add('hide');
+ chk();
+}
+$('draw').onclick=draw3;
+$('draw').insertAdjacentHTML('afterend',"<div class='row' id='ds'><button class='ghost' id='dice'>Roll dice</button><button class='ghost' id='wheel'>Spin wheel</button></div>");
+const next1=next;next=function(){next1();$('ds').classList.remove('hide')};
+const sk1=$('skip').onclick;$('skip').onclick=()=>{sk1();$('ds').classList.remove('hide')};
+const ACT=['kisses','gently bites','massages','whispers softly near','teases with fingertips','cuddles and kisses'],SECS=[10,20,30,45,60,90];
+$('dice').onclick=()=>{
+ S.round++;const me=S.p[S.turn],you=S.p[1-S.turn],sp=SPOT[level()].slice().sort(()=>Math.random()-.5).slice(0,6);
+ const a=Math.floor(Math.random()*6),s=Math.floor(Math.random()*6),t=Math.floor(Math.random()*6);
+ present(`${me.n} ${ACT[a]} ${you.n}’s ${sp[s]} for ${SECS[t]} seconds.`,{dice:FACE[a]+' '+FACE[s]+' '+FACE[t],sec:SECS[t]});chk();
+};
+const WH=['Kiss','Soft bite','Massage','Remove item','Toy dare','Whisper'];let spinning=false;
+$('wheel').onclick=()=>{
+ if(spinning)return;spinning=true;S.round++;
+ const c=$('card');c.innerHTML='';c.style.flexDirection='column';
+ const w=document.createElement('div');w.className='wh';
+ w.innerHTML=`<div class='pt'></div><div class='wd' id='wd'>${WH.map((x,i)=>{const a=(i*60+30)*Math.PI/180;return `<span style='left:${95+64*Math.sin(a)}px;top:${95-64*Math.cos(a)}px'>${x}</span>`}).join('')}</div>`;
+ c.appendChild(w);
+ $('draw').classList.add('hide');$('ds').classList.add('hide');$('acts').classList.add('hide');
+ const R=1080+Math.floor(Math.random()*360);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const wd=$('wd');wd.style.transition='transform 3.2s cubic-bezier(.12,.7,.15,1)';wd.style.transform=`rotate(${R}deg)`}));
+ setTimeout(()=>{spinning=false;wheelResult(Math.floor(((360-R%360)%360)/60))},3400);
+};
+function wheelResult(i){
+ const me=S.p[S.turn],you=S.p[1-S.turn],s=pick(SPOT[level()]),m=me.n,y=you.n;
+ const base=[`${m} kisses ${y}’s ${s} for 20 seconds.`,`${m} gently bites ${y}’s ${s}, then kisses it better.`,`${m} gives ${y} a one-minute massage and ends with a kiss on the ${s}.`,'','',`${m} whispers what ${m} loves most about ${y}.`];
+ if(i===3){const o=[];if(you.left.length)o.push(1);if(me.left.length)o.push(0);if(o.length){const who=pick(o),idx=who?1-S.turn:S.turn,item=outer(who?you:me,idx);present(stageText(item,idx),{rem:{who:idx,item}});chk();return}i=0}
+ if(i===4){const pool=[];T.forEach(k=>{if(TD[k])TD[k].forEach(d=>pool.push(d))});pool.push(CS);const d=pick(toyPool());present(fill(d[0],m,y,{s}),{props:d[2]?[[d[2]==='me'?S.turn:1-S.turn,d[3]]]:[],sec:d[1],safe:!!d[3]&&d[3]!=='blindfold'});chk();return}
+ present(base[i],{sec:i===2?60:i===0?20:0});chk();
+}
+FT.push(['{a} holds the vibrator on low for one minute, then {b} chooses medium or high for another minute.','vibrator'],['{b} sets the pace with the vibrator while {a} says slower, faster or stop.','vibrator']);
+finale=function(){show('finale');$('pos').textContent='Tap to reveal';$('posb').textContent='Reveal position';$('toyb').classList.toggle('hide',!(HASX()&&S.p[0].left.length+S.p[1].left.length===0))};
+$('fin').onclick=finale;
+const TO={};
+const WEAR={blindfold:'blindfold','hand cuffs':'hand','leg cuffs':'leg','mouth gag':'gag',collar:'collar',leash:'leash',rope:'rope'};
+const owns=(k,i)=>{const o=TO[k];return o==='both'||(o==='her'&&i===0)||(o==='him'&&i===1)};
+const wearP=i=>{let a=T.filter(k=>WEAR[k]&&owns(k,i)).map(k=>WEAR[k]);if(a.includes('leash'))a=a.filter(x=>x!=='collar');return a};
+const badges=i=>T.filter(k=>!WEAR[k]&&owns(k,i));
+PR.collar=`<rect x='52' y='53' width='16' height='4' rx='2' fill='#b3202e'/><circle cx='60' cy='60' r='2' fill='#c9ced6'/>`;
+PR.leash=PR.collar+`<path d='M60 60Q72 92 100 104' stroke='#b3202e' stroke-width='1.5' fill='none'/>`;
+PR.rope=`<rect x='24' y='117' width='11' height='5' rx='2' fill='#c0392b'/><rect x='85' y='117' width='11' height='5' rx='2' fill='#c0392b'/><path d='M35 120Q60 130 85 120' stroke='#c0392b' stroke-width='1.5' fill='none'/>`;
+TD.collar=[['{you} wears the collar. {me} gives one gentle tug on it for a slow kiss, then {you} chooses the next spot.',45,'you','collar'],['{me} wears the collar. {you} picks the next kiss spot.',45,'me','collar']];
+TD.leash=[['{me} holds the leash. {you} must ask politely for each kiss for one minute.',60,'you','leash']];
+TD.rope=[['{me} loosely ties {you}’s wrists with the rope and kisses {you}’s {s} for one minute.',60,'you','rope'],['{me}’s wrists are loosely tied with the rope. {you} chooses a spot to kiss.',60,'me','rope']];
+TD['feather tickler']=[['{me} trails the feather along {you}’s {s} for 30 seconds. {you} must stay still.',30,'','']];
+TD['massage candle']=[['{me} drips warm massage-candle oil on {you}’s back, testing the heat on the wrist first, then massages for two minutes.',120,'','']];
+TD['massage oil']=[['{me} gives {you} a two-minute oil massage from shoulders to hips, ending with a kiss.',120,'','']];
+TD['ice cube']=[['{me} runs an ice cube slowly along {you}’s {s}, then warms it with a kiss.',45,'','']];
+TD.paddle=[['{me} gives {you} three gentle taps with the paddle on the outer thigh, each with a kiss. {you} says harder or softer.',45,'','']];
+TD['handheld massager']=[['{me} uses the massager on {you}’s shoulders and back for one minute.',60,'','']];
+function toyPool(){const pool=[CS];T.forEach(k=>{(TD[k]||[]).forEach(d=>{const idx=d[2]==='me'?S.turn:1-S.turn;if(owns(k,idx))pool.push(d)})});return pool}
+duo=function(w,names,pr,bd){return [0,1].map(g=>`<div class='av'>${ava(g,w[g],pr&&pr[g])}<div>${esc(names[g])}</div>${bd&&bd[g]&&bd[g].length?`<small>${esc(bd[g].join(', '))}</small>`:''}</div>`).join('')};
+chips=function(){S.props=S.props||[[],[]];const pr=S.p.map((p,i)=>S.props[i].concat(p.left.length?[]:wearP(i)));$('duo').innerHTML=duo(S.p.map(p=>p.left),S.p.map(p=>p.n),pr,[0,1].map(i=>S.p[i].left.length?[]:badges(i)));$('left').innerHTML=''};
+$('pos').insertAdjacentHTML('beforebegin',"<div class='duo' id='fduo'></div>");
+const fin1=finale;
+finale=function(){fin1();$('fduo').innerHTML=duo(S.p.map(p=>p.left),S.p.map(p=>p.n),[wearP(0),wearP(1)],[badges(0),badges(1)])};
+$('fin').onclick=finale;
+const FT2=[['{g} holds the vibrator on low where {r} likes it, then {r} picks the speed for two minutes.','vibrator'],['{r} controls the vibrator while {g} follows hand signals: faster, slower or stop.','vibrator'],['{g} holds the vibrator on low for one minute, then {r} chooses medium or high for another minute.','vibrator'],['Use plenty of lube. {g} guides the toy slowly while {r} sets the pace. Stop any time.','insertable toy'],['{r} holds the toy and {g} chooses speed and angle by hand signals. Go slowly and check in.','insertable toy'],['Warm a little lube in your hands before touching. {g} applies it slowly while {r} says when to continue.','lube'],['Use the drawn position and add the toy together. Take your time and keep checking in.','both']];
+$('toyb').onclick=()=>{
+ const c=pick(FT2.filter(f=>f[1]==='both'?HASX():T.includes(f[1])));
+ let r;if(c[1]==='both')r=Math.random()<.5?0:1;else{const o=TO[c[1]];r=o==='her'?0:o==='him'?1:(Math.random()<.5?0:1)}
+ const el=$('pos');el.textContent=c[0].replace(/\{g\}/g,S.p[1-r].n).replace(/\{r\}/g,S.p[r].n);el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
+};
+const setup1=setupUI;
+const TG=[['Wearable',['blindfold','hand cuffs','leg cuffs','mouth gag','collar','leash','rope']],['Touch and tease',['feather tickler','massage candle','massage oil','ice cube','paddle','handheld massager']],['Finale only',['vibrator','insertable toy','lube']]],OWNL={her:'Her',him:'Him',both:'Both'};
+setupUI=function(){
+ if(tab!==2){setup1();return}
+ const seg=`<div class='seg'>${['Her','Him','Toys'].map((n,i)=>`<button data-t='${i}' class='${tab===i?'on':''}'>${n}</button>`).join('')}</div>`;
+ $('dress').innerHTML=`<div class='duo'>${duo(W,['Her','Him'],[wearP(0),wearP(1)],[badges(0),badges(1)])}</div>`+seg+`<small>Tap a toy to choose who it is for: Her, then Him, then Both, then off.</small>`+TG.map(c=>`<h3>${c[0]}</h3><div class='wgrid'>${c[1].map(i=>`<button class='wi${TO[i]?' on':''}' data-i='${i}' aria-pressed='${!!TO[i]}'>${i}${TO[i]?' · '+OWNL[TO[i]]:''}</button>`).join('')}</div>`).join('')+`<small>Wearable toys show on the avatar once that person has nothing left to wear. Vibrator, insertable toy and lube come in only at the finale. Agree on a safe word, use body-safe toys, keep the cuff key within reach and never leave anyone cuffed or gagged alone.</small>`;
+};
+$('dress').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.t!==undefined)tab=+d.t;else if(d.p)W[tab]=PRE[tab][d.p].slice();else if(d.i){if(tab===2){const c=TO[d.i],n=!c?'her':c==='her'?'him':c==='him'?'both':null;if(n)TO[d.i]=n;else delete TO[d.i];T=Object.keys(TO)}else wear(tab,d.i)}
+ const y=window.scrollY;setupUI();window.scrollTo(0,y)};
+const S1="stroke='#e53946' stroke-width='1.4'";
+const IC={
+ 'feather tickler':`<path d='M5 19C8 9 14 5 20 4C19 11 15 17 5 19Z' fill='#ffd9dc' ${S1}/><path d='M5 19L13 11' ${S1}/>`,
+ 'massage candle':`<rect x='8' y='10' width='8' height='10' rx='1.5' fill='#ffd9dc' ${S1}/><path d='M12 4C14 7 14 8.5 12 9.5C10 8.5 10 7 12 4Z' fill='#f2b84b'/>`,
+ 'massage oil':`<path d='M12 4C16 9 18 12 18 15A6 6 0 0 1 6 15C6 12 8 9 12 4Z' fill='#ffd9dc' ${S1}/>`,
+ 'ice cube':`<rect x='6' y='6' width='12' height='12' rx='2' fill='#e3f2fd' stroke='#6aa7d8' stroke-width='1.4'/><path d='M9 9H12' stroke='#6aa7d8' stroke-width='1.4'/>`,
+ paddle:`<ellipse cx='9' cy='9' rx='5' ry='4' fill='#ffd9dc' ${S1} transform='rotate(-30 9 9)'/><path d='M12 12L19 19' stroke='#e53946' stroke-width='2' stroke-linecap='round'/>`,
+ 'handheld massager':`<rect x='9' y='3' width='6' height='10' rx='3' fill='#ffd9dc' ${S1}/><rect x='10.5' y='13' width='3' height='8' rx='1.5' fill='#e53946'/>`,
+ vibrator:`<rect x='8' y='3' width='8' height='18' rx='4' fill='#ffd9dc' ${S1}/><circle cx='12' cy='15' r='1.5' fill='#e53946'/>`,
+ 'insertable toy':`<path d='M12 20C4 14 4 7 8 6C10 5.5 12 7 12 8C12 7 14 5.5 16 6C20 7 20 14 12 20Z' fill='#ffd9dc' ${S1}/>`,
+ lube:`<rect x='8' y='9' width='8' height='12' rx='2' fill='#ffd9dc' ${S1}/><rect x='10' y='4' width='4' height='5' fill='#e53946'/>`
+};
+duo=function(w,names,pr,bd){return [0,1].map(g=>`<div class='av'>${ava(g,w[g],pr&&pr[g])}<div>${esc(names[g])}</div>${bd&&bd[g]&&bd[g].length?`<div class='tray'>${bd[g].map(k=>`<span class='ti'><svg viewBox='0 0 24 24' aria-hidden='true'>${IC[k]||''}</svg><i>${esc(k)}</i></span>`).join('')}</div>`:''}</div>`).join('')};
+PR['silk scarf']=`<path d='M50 55Q60 64 70 55L72 62Q60 70 48 62Z' fill='#f2b84b'/><path d='M62 64L66 86L60 82Z' fill='#f2b84b'/>`;
+PR['bunny ears']=`<ellipse cx='50' cy='9' rx='4' ry='10' fill='#fff' stroke='#e53946'/><ellipse cx='70' cy='9' rx='4' ry='10' fill='#fff' stroke='#e53946'/><path d='M44 17Q60 9 76 17' stroke='#e53946' stroke-width='2' fill='none'/>`;
+PR['spreader bar']=`<rect x='38' y='228' width='44' height='3' rx='1.5' fill='#8e97a8'/><rect x='38' y='225' width='5' height='9' rx='2' fill='#8e97a8'/><rect x='77' y='225' width='5' height='9' rx='2' fill='#8e97a8'/>`;
+PR['body chain']=`<path d='M40 124Q60 134 80 124' stroke='#f2b84b' stroke-width='1.6' fill='none'/>`;
+['silk scarf','bunny ears','spreader bar','body chain'].forEach(k=>WEAR[k]=k);
+IC.flogger=`<path d='M12 14V21' ${S1}/><path d='M12 14L6 4M12 14L9 3M12 14L12 2M12 14L15 3M12 14L18 4' stroke='#e53946' stroke-width='1.2' fill='none'/>`;
+IC['whipped cream']=`<rect x='8' y='10' width='8' height='11' rx='2' fill='#ffd9dc' ${S1}/><path d='M9 10Q12 3 15 10Z' fill='#fff' ${S1}/>`;
+IC.chocolate=`<rect x='6' y='6' width='12' height='13' rx='2' fill='#8a5a3c' stroke='#5a3a26' stroke-width='1.2'/><path d='M12 6V19M6 12.5H18' stroke='#5a3a26' stroke-width='1'/>`;
+IC['body paint']=`<path d='M6 19L15 8' ${S1}/><path d='M15 8L19 4L20 6Z' fill='#e53946'/><circle cx='7' cy='19' r='2' fill='#f2b84b'/>`;
+TG[0][1].push('silk scarf','bunny ears','spreader bar','body chain');TG[1][1].push('flogger','whipped cream','chocolate','body paint');
+TD['silk scarf']=[['{me} drapes the silk scarf around {you}’s neck, pulls {you} in for a slow kiss, then trails the ends over {you}’s {s}.',45,'you','silk scarf']];
+TD['bunny ears']=[['{you} wears the bunny ears and must hop to {me} for a kiss, then picks the next spot.',30,'you','bunny ears']];
+TD['spreader bar']=[['{you}’s ankles are clipped to the spreader bar. {me} kisses slowly from the knee up the leg for one minute.',60,'you','spreader bar']];
+TD['body chain']=[['{me} trails the body chain slowly over {you}’s waist, then kisses {you}’s {s}.',30,'you','body chain']];
+TD.flogger=[['{me} trails the flogger softly over {you}’s back, then gives three light taps with a kiss after each.',45,'','']];
+TD['whipped cream']=[['{me} puts a little whipped cream on {you}’s {s} and kisses it off.',45,'','']];
+TD.chocolate=[['{me} feeds {you} a piece of chocolate, then shares a chocolate kiss.',30,'','']];
+TD['body paint']=[['{me} paints a heart on {you}’s {s} and kisses it.',45,'','']];
+const ava1=ava;
+ava=function(g,w,pr){
+ pr=pr||[];const held=pr.filter(p=>IC[p]&&!PR[p]);
+ let s=ava1(g,w,pr.filter(p=>PR[p]));
+ let x=held.slice(0,2).map((k,i)=>`<g transform='translate(${i?10:82} 110) scale(1.15)'>${IC[k]}</g>`).join('');
+ const bt=held.slice(2,7);
+ if(bt.length)x+=`<rect x='38' y='127' width='46' height='3' rx='1.5' fill='#b3202e'/>`+bt.map((k,i)=>`<g transform='translate(${39+i*9} 129) scale(.45)'>${IC[k]}</g>`).join('');
+ return x?s.replace('</svg>',x+'</svg>'):s;
+};
+duo=function(w,names,pr,bd){return [0,1].map(g=>`<div class='av'>${ava(g,w[g],((pr&&pr[g])||[]).concat((bd&&bd[g])||[]))}<div>${esc(names[g])}</div></div>`).join('')};
+setupUI();
+</script>
+</body>
+</html>
