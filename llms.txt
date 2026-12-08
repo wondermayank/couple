@@ -1,9 +1,17 @@
-# Velvet Dare
-> Free Truth or Dare web game for adult couples (18+). No sign-up. Runs in the browser; data stays on the device.
+# Couple Games by wondermayank
 
-## Page
-- [Velvet Dare](https://couple.wondermayank.in/dare): Classic, Strip or Dare, Compliment battle, Two Truths and a Lie, Deep talk, Couple quiz. Themes, timers, secret wishlist, consent-first Wild tier.
+> Free, private, consent-first browser games for couples. No sign-up, no tracking, and zero server storage — everything runs locally on your device.
+
+## Pages
+- [Couple Games Home](https://couple.wondermayank.in/): Directory and overview of all couple games.
+- [Velvet Dare (18+)](https://couple.wondermayank.in/dare/): Truth or Dare for adult couples with 6 modes (Classic, Strip or Dare, Compliment Battle, Two Truths and a Lie, Deep Talk, Couple Quiz), timers, dice, blindfold roulette, themes, and a secret wishlist.
+- [Hum Dono: Truth & Dare](https://couple.wondermayank.in/truth%26dare/): Engagement special Truth & Dare game in Hinglish for couples. Lighthearted, romantic, and funny prompts with skip support.
+- [Tonight, just us (18+)](https://couple.wondermayank.in/18+/night/): Private escalating dare game for two on one phone, featuring customizable outfits, a progressive heat meter, pause/skip controls, and a finale.
+
+## Full Documentation
+- [llms-full.txt](https://couple.wondermayank.in/llms-full.txt): Detailed breakdown of every game, mode, privacy guarantee, consent model, and FAQ.
 
 ## Notes
-- Audience: couples aged 18 or older. All cards are optional; skip and pause are always available.
+- Privacy: 100% client-side HTML/CSS/JS. Names, custom cards, and progress stay on the user's device.
+- Consent: Every prompt is optional; skip and pause controls are always available.
 - Maker: wondermayank (https://wondermayank.in)

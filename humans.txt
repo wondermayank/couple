@@ -1,0 +1,15 @@
+/* TEAM */
+Maker: wondermayank
+Site: https://wondermayank.in
+Project: https://couple.wondermayank.in/
+Source: https://github.com/wondermayank/couple
+
+/* SITE */
+Last update: 2026-12-08
+Language: English / Hinglish
+Standards: HTML5, CSS3, Vanilla JS, Schema.org JSON-LD, Open Graph, llms.txt
+Software: Static single-file web apps (zero backend, zero tracking)
+
+/* PHILOSOPHY */
+Privacy: 100% client-side. No sign-up, no analytics, no server storage.
+Consent: Every game is consent-first. Skip, pause, and stop are always available.

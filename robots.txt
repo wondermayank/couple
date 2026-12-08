@@ -1,3 +1,37 @@
+# robots.txt for https://couple.wondermayank.in/
+# Search engines and AI/LLM crawlers are welcome.
+
 User-agent: *
 Allow: /
+
+# AI / LLM crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://couple.wondermayank.in/sitemap.xml
+# LLMs: https://couple.wondermayank.in/llms.txt
+# LLMs Full: https://couple.wondermayank.in/llms-full.txt

@@ -1,0 +1,65 @@
+# Couple Games by wondermayank — Full Reference (llms-full.txt)
+
+> Canonical domain: https://couple.wondermayank.in/
+> Maker: wondermayank (https://wondermayank.in)
+> Repository: https://github.com/wondermayank/couple
+
+## Overview
+Couple Games by wondermayank is a collection of free, zero-signup, privacy-first web games built for couples to play together on one device. All games run entirely in the browser with no backend, no user accounts, no analytics tracking, and no server-side data storage.
+
+---
+
+## 1. Couple Games Home
+- **URL:** https://couple.wondermayank.in/
+- **Purpose:** Central directory linking to all three couple games with quick comparison and FAQs.
+- **Languages:** English (India) and Hinglish.
+
+## 2. Velvet Dare (18+)
+- **URL:** https://couple.wondermayank.in/dare/
+- **Audience:** Adult couples where both partners are 18 or older (includes an in-app 18+ age and consent gate).
+- **Language:** English (`en-IN`).
+- **Key Features:**
+  - **6 Game Modes:**
+    1. Classic (Truth, Dare, Dice, Blindfold Roulette, Secret Wishlist, Spin Wheel)
+    2. Strip or Dare
+    3. Compliment Battle
+    4. Two Truths and a Lie
+    5. Deep Talk
+    6. Couple Quiz
+  - **Visual Themes:** Classic, Velvet, Midnight, Pink, plus Dark Mode support and sound mute toggle.
+  - **Built-in Controls:** Countdown timers, custom cards, save & resume in browser storage, pause/stop overlay, and consent-first Wild tier.
+
+## 3. Hum Dono: Truth & Dare
+- **URL:** https://couple.wondermayank.in/truth%26dare/
+- **Audience:** Engaged couples and partners looking for a sweet, funny, family-friendly icebreaker.
+- **Language:** Hinglish / Hindi (`hi`).
+- **Key Features:**
+  - Custom player names and heart score tracking.
+  - Curated engagement-special Truths and Dares in Hinglish.
+  - Built-in Skip button on every card with an explicit comfort-first reminder.
+
+## 4. Tonight, just us (18+)
+- **URL:** https://couple.wondermayank.in/18+/night/
+- **Audience:** Adult couples (18+) playing together on one phone.
+- **Language:** English (`en`).
+- **Key Features:**
+  - Customizable partner names and starting outfit presets with visual SVG avatars.
+  - Progressive heat meter that escalates from Sweet through the night to a Finale reveal.
+  - One-phone pass-and-play flow with Done, Skip, and Pause controls always accessible.
+
+---
+
+## Privacy & Architecture
+- **100% Client-Side:** Each game is a self-contained static HTML/CSS/JavaScript application.
+- **Zero Server Storage:** Player names, custom prompts, and saved game state remain strictly on the local device.
+- **No Sign-Up Required:** Open any URL and start playing immediately on mobile or desktop.
+
+## Consent-First Design
+- Every truth, dare, or action in all three games is strictly optional.
+- Both partners can skip any card, pause the session, or exit at any moment without penalty.
+
+## Frequently Asked Questions (FAQ)
+- **Are all games free?** Yes, 100% free with no ads, paywalls, or subscriptions.
+- **Do I need to install an app?** No, all games run directly in any modern mobile or desktop web browser.
+- **Is any personal data collected?** No. Nothing leaves your browser.
+- **Which game should we pick?** Choose *Hum Dono* for a sweet Hinglish engagement icebreaker, *Velvet Dare* for a feature-rich 18+ date night with 6 modes, or *Tonight, just us* for a focused, escalating one-phone dare session.
